@@ -1,6 +1,5 @@
-USE AdventureWorks2014;
-GO
 
+--hola2222
 --Funciones escalares: dbo.fn_CalcularEdad
 -- Calcula los años cumplidos exactos evaluando si el cumpleaños ya pasó en el año actual.
 IF OBJECT_ID('dbo.fn_CalcularEdad', 'FN') IS NOT NULL
@@ -37,7 +36,6 @@ GO
 -------------------------------------------------------------------------------------------------------------------
 --Funcion escalar: dbo.fn_CalcularPrecioConIVA
 -- Aplica tasa general del 16% sobre montos monetarios no negativos.
-
 IF OBJECT_ID('dbo.fn_CalcularPrecioConIVA', 'FN') IS NOT NULL
     DROP FUNCTION dbo.fn_CalcularPrecioConIVA;
 GO

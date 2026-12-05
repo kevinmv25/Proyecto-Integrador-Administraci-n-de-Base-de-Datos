@@ -41,46 +41,65 @@ Consolida directorio de contacto con información financiera (tarjetas registrad
 evitando duplicidad por multiplicidad de teléfonos o tarjetas mediante OUTER APPLY.
 */
 
-IF OBJECT_ID('dbo.vw_DirectorioPersonasFinanzas', 'V') IS NOT NULL
-    DROP VIEW dbo.vw_DirectorioPersonasFinanzas;
-GO
-
-CREATE VIEW dbo.vw_DirectorioPersonasFinanzas
+CREATE OR ALTER VIEW dbo.vw_DirectorioPersonasFinanzas
 AS
-SELECT 
+SELECT
     p.BusinessEntityID AS IDPersona,
     p.PersonType AS TipoPersona,
     p.FirstName + ' ' + p.LastName AS NombreCompleto,
     ea.EmailAddress AS CorreoPrincipal,
     tel.PhoneNumber AS TelefonoPrincipal,
+    tel.TipoTelefono,
     cc.CardType AS TipoTarjeta,
 
-    /* Enmascaramiento de seguridad para evitar exposición de PAN completo*/
-    CASE 
-        WHEN cc.CardNumber IS NOT NULL 
+    CASE --funciona como la condicion de por si la persona tiene tarjeta 
+        WHEN cc.CardNumber IS NOT NULL
         THEN 'XXXX-XXXX-XXXX-' + RIGHT(cc.CardNumber, 4)
         ELSE 'Sin tarjeta registrada'
     END AS TarjetaEnmascarada,
+
     cc.ExpYear AS AnioExpiracion
+
 FROM Person.Person AS p
+
+-- Obtener un correo de la persona
+
 OUTER APPLY (
-    SELECT TOP 1 EmailAddress 
-    FROM Person.EmailAddress AS e 
-    WHERE e.BusinessEntityID = p.BusinessEntityID 
+    SELECT TOP 1 e.EmailAddress
+    FROM Person.EmailAddress AS e
+    WHERE e.BusinessEntityID = p.BusinessEntityID
     ORDER BY e.EmailAddressID ASC
 ) AS ea
+
+-- Obtener un telefono y su tipo
+
 OUTER APPLY (
-    SELECT TOP 1 PhoneNumber 
-    FROM Person.PersonPhone AS pp 
-    WHERE pp.BusinessEntityID = p.BusinessEntityID 
-    ORDER BY pp.ModifiedDate DESC
+    SELECT TOP 1
+        pp.PhoneNumber,
+        pt.Name AS TipoTelefono
+    FROM Person.PersonPhone AS pp
+    INNER JOIN Person.PhoneNumberType AS pt
+        ON pp.PhoneNumberTypeID = pt.PhoneNumberTypeID
+    WHERE pp.BusinessEntityID = p.BusinessEntityID
+    ORDER BY pp.ModifiedDate DESC,
+             pp.PhoneNumber ASC,
+             pp.PhoneNumberTypeID ASC
 ) AS tel
+
+-- Obtener una tarjeta de la persona
+
 OUTER APPLY (
-    SELECT TOP 1 c.CardType, c.CardNumber, c.ExpYear
-    FROM Sales.PersonCreditCard AS pcc
-    INNER JOIN Sales.CreditCard AS c ON pcc.CreditCardID = c.CreditCardID
-    WHERE pcc.BusinessEntityID = p.BusinessEntityID
-    ORDER BY c.ExpYear DESC, c.ExpMonth DESC
+    SELECT TOP 1
+        c.CardType,
+        c.CardNumber,
+        c.ExpYear
+    FROM Sales.PersonCreditCard AS pc
+    INNER JOIN Sales.CreditCard AS c
+        ON pc.CreditCardID = c.CreditCardID
+    WHERE pc.BusinessEntityID = p.BusinessEntityID
+    ORDER BY c.ExpYear DESC,
+             c.ExpMonth DESC,
+             c.CreditCardID ASC
 ) AS cc;
 GO
 
