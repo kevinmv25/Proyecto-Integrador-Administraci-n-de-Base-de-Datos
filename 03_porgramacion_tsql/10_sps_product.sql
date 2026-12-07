@@ -1,0 +1,58 @@
+--Elaborado por Angel Nieto 
+
+--hola2222
+
+-- Procedimiento para consultar productos
+
+CREATE OR ALTER PROCEDURE Production.sps_product
+    @ProductID INT = NULL,
+    @Estado INT OUTPUT,
+    @Mensaje NVARCHAR(4000) OUTPUT
+AS
+BEGIN
+
+    BEGIN TRY
+
+        -- Comprobar que exista el producto
+        IF @ProductID IS NOT NULL
+        AND NOT EXISTS (
+            SELECT 1
+            FROM Production.Product
+            WHERE ProductID = @ProductID
+        )
+        BEGIN
+            SET @Estado = 400;
+            SET @Mensaje = 'El producto no existe';
+            RETURN;
+        END;
+
+        BEGIN TRANSACTION;
+
+        SELECT
+            ProductID AS Id,
+            Name,
+            ProductNumber,
+            dbo.fn_CalcularPrecioConIVA(ListPrice)
+                AS PrecioConIVA
+        FROM Production.Product
+        WHERE ProductID = ISNULL(@ProductID, ProductID);
+        --aqui es donde si consultamos un ide nos da ese, si es null, nos da todos
+
+        COMMIT;
+
+        SET @Estado = 200;
+        SET @Mensaje = 'Consulta realizada correctamente';
+
+    END TRY
+    BEGIN CATCH
+
+        IF @@TRANCOUNT > 0
+            ROLLBACK;
+
+        SET @Estado = 500;
+        SET @Mensaje = ERROR_MESSAGE();
+
+    END CATCH;
+
+END;
+GO

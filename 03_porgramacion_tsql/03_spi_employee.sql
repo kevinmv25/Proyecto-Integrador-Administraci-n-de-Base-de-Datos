@@ -1,12 +1,39 @@
+/*
+Proyecto integrador ABD
+Archivo: 03_porgramacion_tsql/03_spi_employee.sql
+Equipo: Roa
+
+Objeto: HumanResources.spi_employee (insertar Employee)
+Relaciones: Person.BusinessEntity -> Person.Person -> HumanResources.Employee
+            -> HumanResources.EmployeeDepartmentHistory (departamento inicial).
+
+Precondiciones: AdventureWorks2014 restaurada; el departamento (@DepartmentID) existe.
+Parametros y resultado esperado: datos de alta del empleado; devuelve @NuevoID.
+  Esperado: Employee creado y consultable con HumanResources.sps_employee.
+  Rechaza (THROW) NationalIDNumber/LoginID repetidos y departamento inexistente.
+Evidencia de ejecucion: ver notebook 01 (caso valido y caso limite); pruebas dentro de
+  BEGIN TRAN ... ROLLBACK (un Employee no se puede borrar: trigger dEmployee).
+*/
 USE AdventureWorks2014;
 GO
-CREATE OR ALTER PROCEDURE dbo.spi_Employee
-    @FirstName nvarchar(50), @LastName nvarchar(50),
-    @NationalIDNumber nvarchar(15), @LoginID nvarchar(256),
-    @JobTitle nvarchar(50), @BirthDate date,
-    @MaritalStatus nchar(1), @Gender nchar(1), @HireDate date,
-    @DepartmentID smallint, @ShiftID tinyint = 1,
-    @NuevoID int OUTPUT
+
+-- Limpieza de la version anterior en dbo (ya no se usa)
+DROP PROCEDURE IF EXISTS dbo.spi_Employee;
+GO
+
+CREATE OR ALTER PROCEDURE HumanResources.spi_employee
+    @FirstName        nvarchar(50),
+    @LastName         nvarchar(50),
+    @NationalIDNumber nvarchar(15),
+    @LoginID          nvarchar(256),
+    @JobTitle         nvarchar(50),
+    @BirthDate        date,
+    @MaritalStatus    nchar(1),
+    @Gender           nchar(1),
+    @HireDate         date,
+    @DepartmentID     smallint,
+    @ShiftID          tinyint = 1,
+    @NuevoID          int OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
