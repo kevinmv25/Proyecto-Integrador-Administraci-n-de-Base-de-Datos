@@ -1,4 +1,4 @@
-EXEC AdventureWorks2014.sys.sp_executesql N'
+﻿EXEC AdventureWorks2014.sys.sp_executesql N'
 CREATE OR ALTER PROCEDURE dbo.sps_customer
     @CustomerID INT = NULL,
     @status INT = NULL OUTPUT,
@@ -8,7 +8,7 @@ BEGIN
     SET NOCOUNT ON;
 
     BEGIN TRY
-        SELECT CustomerID, PersonID, StoreID, TerritoryID, AccountNumber, ModifiedDate
+        SELECT CustomerID, PersonID, StoreID, TerritoryID, AccountNumber, ModifiedDate, CreditLimit
         FROM Sales.Customer
         WHERE @CustomerID IS NULL OR CustomerID = @CustomerID
         ORDER BY CustomerID;
@@ -30,3 +30,4 @@ BEGIN
 END;';
 
 SELECT OBJECT_ID(N'AdventureWorks2014.dbo.sps_customer', N'P') AS IdProcedimiento;
+
