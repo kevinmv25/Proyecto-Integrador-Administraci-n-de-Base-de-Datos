@@ -1,8 +1,24 @@
---Elaborado por Angel Nieto 
+/*
+Proyecto integrador ABD
+Archivo: 03_porgramacion_tsql/10_sps_product.sql
+Equipo: - Integrante 4
 
---hola2222
+Objetivo: Consultar uno o todos los productos
+incluyendo su precio con IVA.
 
--- Procedimiento para consultar productos
+Precondiciones: Tabla Production.Product disponible
+y función dbo.fn_CalcularPrecioConIVA creada.
+
+Parámetros y resultados esperados:
+ProductID como parámetro opcional.
+Si es NULL, se consultan todos los productos.
+Si se proporciona un ID, se consulta ese producto.
+
+Evidencia de ejecución:
+Consulta general, consulta individual y consulta
+de un producto inexistente.
+Estados esperados: 200 y 400.
+*/
 
 CREATE OR ALTER PROCEDURE Production.sps_product
     @ProductID INT = NULL,

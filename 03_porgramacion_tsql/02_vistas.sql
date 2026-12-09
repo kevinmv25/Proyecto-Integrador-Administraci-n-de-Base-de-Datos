@@ -36,9 +36,28 @@ WHERE edh.EndDate IS NULL          -- Garantiza cardinalidad 1:1 (solo asignaci�
 GO
 
 /*
-Vista: dbo.vw_DirectorioPersonasFinanzas
-Consolida directorio de contacto con información financiera (tarjetas registradas),
-evitando duplicidad por multiplicidad de teléfonos o tarjetas mediante OUTER APPLY.
+/*
+Contribución: Ángel - Integrante 4
+
+Objetivo: Consultar la información de las personas,
+sus medios de contacto y tarjetas de crédito.
+
+Precondiciones: Tablas de los esquemas Person
+y Sales disponibles y relaciones identificadas.
+
+Parámetros y resultados esperados:
+No recibe parámetros.
+Muestra el nombre, correo, teléfono, tipo de teléfono,
+tipo de tarjeta, tarjeta enmascarada y año de expiración.
+
+Se utiliza OUTER APPLY para obtener un registro
+por persona y evitar múltiples combinaciones.
+
+Evidencia de ejecución:
+Consulta general de la vista, personas con tarjeta
+y comparación del total de registros con el total
+de personas distintas.
+*/
 */
 
 CREATE OR ALTER VIEW dbo.vw_DirectorioPersonasFinanzas

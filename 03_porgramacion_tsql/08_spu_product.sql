@@ -1,9 +1,25 @@
---Elaborado Por Angel Nieto
+/*
+Proyecto integrador ABD
+Archivo: 03_porgramacion_tsql/08_spu_product.sql
+Equipo: - Integrante 4
 
---hola2222
+Objetivo: Actualizar un producto existente
+en Production.Product.
 
--- Procedimiento para actualizar productos
--- Tablas: Product, ProductSubcategory y ProductModel
+Precondiciones: AdventureWorks2014 disponible
+y producto de prueba identificado.
+
+Parámetros y resultados esperados:
+ID del producto y datos que se actualizarán.
+Se espera modificar únicamente el producto
+solicitado y devolver el estado y mensaje.
+
+Evidencia de ejecución:
+Consulta antes y después de la actualización.
+Prueba correcta con estado 200 y producto
+inexistente con estado 400.
+
+*/
 
 CREATE OR ALTER PROCEDURE Production.spu_product
     @ProductID INT,

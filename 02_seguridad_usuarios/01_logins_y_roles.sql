@@ -1,6 +1,35 @@
+/*
+Proyecto integrador ABD
+Archivo: 02_seguridad_usuarios/01_logins_y_roles.sql
+Equipo:  - Integrante 4
 
---hola2222
--- CREACION DE LOGINS
+Objetivo: Crear logins, usuarios, roles y permisos
+para las diferentes áreas de AdventureWorks2014.
+
+Precondiciones: Ejecutar como administrador,
+verificar usuarios y roles existentes.
+No almacenar contraseñas en GitHub.
+
+Parámetros y resultados esperados:
+Usuarios de administración, recursos humanos,
+producción, ventas y respaldos.
+Cada usuario tendrá los permisos de su área.
+
+Evidencia de ejecución:
+Consulta autorizada de Production.Product.
+Consulta rechazada de HumanResources.Employee
+mediante el usuario aw_produccion.
+Resultado obtenido: error 229 en acceso denegado.
+
+-- Asignacion de cuentas a los integrantes
+
+-- aw_admin: 
+-- aw_rh: 
+-- aw_produccion: Angel
+-- aw_ventas: 
+-- aw_respaldos: 
+
+*/
 
 -- Administrador
 IF SUSER_ID('aw_admin') IS NULL
@@ -120,6 +149,13 @@ TO rol_ventas;
 
 GRANT EXECUTE
 ON SCHEMA::Sales
+TO rol_ventas;
+GO
+
+-- Permiso para consultar la vista de finanzas
+
+GRANT SELECT
+ON OBJECT::dbo.vw_DirectorioPersonasFinanzas
 TO rol_ventas;
 GO
 

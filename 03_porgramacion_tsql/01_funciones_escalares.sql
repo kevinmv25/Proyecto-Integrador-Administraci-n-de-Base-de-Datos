@@ -1,5 +1,3 @@
-
---hola2222
 --Funciones escalares: dbo.fn_CalcularEdad
 -- Calcula los años cumplidos exactos evaluando si el cumpleaños ya pasó en el año actual.
 IF OBJECT_ID('dbo.fn_CalcularEdad', 'FN') IS NOT NULL
@@ -34,8 +32,24 @@ END;
 GO
 
 -------------------------------------------------------------------------------------------------------------------
---Funcion escalar: dbo.fn_CalcularPrecioConIVA
--- Aplica tasa general del 16% sobre montos monetarios no negativos.
+/*
+Contribución: Ángel - Integrante 4
+
+Objetivo: Calcular el precio de un producto
+aplicando el IVA del 16%.
+
+Precondiciones: AdventureWorks2014 disponible
+y tipo de dato monetario definido.
+
+Parámetros y resultados esperados:
+@PrecioSinIVA MONEY.
+Devuelve el precio con IVA en DECIMAL(19,4).
+Los precios negativos y nulos devuelven NULL.
+
+Evidencia de ejecución:
+Precio de 1000 con resultado de 1160.0000.
+Pruebas adicionales de cero, NULL y valor límite.
+*/
 IF OBJECT_ID('dbo.fn_CalcularPrecioConIVA', 'FN') IS NOT NULL
     DROP FUNCTION dbo.fn_CalcularPrecioConIVA;
 GO
