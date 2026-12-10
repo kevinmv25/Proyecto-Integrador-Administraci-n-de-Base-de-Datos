@@ -1,4 +1,4 @@
-/*
+﻿/*
 Proyecto integrador ABD
 Archivo: 03_porgramacion_tsql/10_sps_product.sql
 Equipo: - Integrante 4
@@ -20,6 +20,7 @@ de un producto inexistente.
 Estados esperados: 200 y 400.
 */
 
+-- Autor conservado: Ángel (Integrante 4); contrato @Estado/@Mensaje OUTPUT, 200/400/500.
 CREATE OR ALTER PROCEDURE Production.sps_product
     @ProductID INT = NULL,
     @Estado INT OUTPUT,

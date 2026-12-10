@@ -1,3 +1,5 @@
+﻿/* Autoría según historial Git: Kevin.
+   Integración de formato y requisitos: equipo. */
 /*
 Proyecto integrador ABD — 02_limpieza_objetos.sql
 Archivo: 02_limpieza_objetos.sql

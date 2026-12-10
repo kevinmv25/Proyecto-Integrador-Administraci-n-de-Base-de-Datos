@@ -1,4 +1,4 @@
-/*
+﻿/*
 Proyecto integrador ABD
 Archivo: 03_porgramacion_tsql/03_spi_employee.sql
 Equipo: Roa
@@ -13,6 +13,10 @@ Parametros y resultado esperado: datos de alta del empleado; devuelve @NuevoID.
   Rechaza (THROW) NationalIDNumber/LoginID repetidos y departamento inexistente.
 Evidencia de ejecucion: ver notebook 01 (caso valido y caso limite); pruebas dentro de
   BEGIN TRAN ... ROLLBACK (un Employee no se puede borrar: trigger dEmployee).
+
+Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
+
+Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
 */
 USE AdventureWorks2014;
 GO
@@ -33,17 +37,20 @@ CREATE OR ALTER PROCEDURE HumanResources.spi_employee
     @HireDate         date,
     @DepartmentID     smallint,
     @ShiftID          tinyint = 1,
-    @NuevoID          int OUTPUT
+    @NuevoID          int OUTPUT,
+    @Estado int OUTPUT,
+    @Mensaje nvarchar(4000) OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
+    SET @NuevoID=NULL; SET @Estado=400; SET @Mensaje=N'Validación no superada.';
     DECLARE @own bit = IIF(@@TRANCOUNT = 0, 1, 0);
     BEGIN TRY
         IF EXISTS (SELECT 1 FROM HumanResources.Employee
                    WHERE NationalIDNumber = @NationalIDNumber OR LoginID = @LoginID)
-            THROW 50001, 'Ya existe un empleado con ese NationalIDNumber o LoginID.', 1;
+            BEGIN SET @Estado=400; SET @Mensaje=N'NationalIDNumber o LoginID duplicado.'; RETURN; END;
         IF NOT EXISTS (SELECT 1 FROM HumanResources.Department WHERE DepartmentID = @DepartmentID)
-            THROW 50002, 'El departamento no existe.', 1;
+            BEGIN SET @Estado=400; SET @Mensaje=N'El departamento no existe.'; RETURN; END;
 
         IF @own = 1 BEGIN TRAN;
         INSERT Person.BusinessEntity DEFAULT VALUES;
@@ -62,10 +69,11 @@ BEGIN
             (BusinessEntityID, DepartmentID, ShiftID, StartDate)
         VALUES (@NuevoID, @DepartmentID, @ShiftID, @HireDate);
         IF @own = 1 COMMIT;
+        SET @Estado=200; SET @Mensaje=N'Empleado insertado correctamente.';
     END TRY
     BEGIN CATCH
         IF @own = 1 AND @@TRANCOUNT > 0 ROLLBACK;
-        THROW;
+        SET @Estado=500; SET @Mensaje=LEFT(ERROR_MESSAGE(),4000);
     END CATCH
 END;
 GO

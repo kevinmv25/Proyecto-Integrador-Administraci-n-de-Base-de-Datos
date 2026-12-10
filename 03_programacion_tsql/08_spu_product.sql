@@ -1,4 +1,4 @@
-/*
+﻿/*
 Proyecto integrador ABD
 Archivo: 03_porgramacion_tsql/08_spu_product.sql
 Equipo: - Integrante 4
@@ -21,6 +21,7 @@ inexistente con estado 400.
 
 */
 
+-- Autor conservado: Ángel (Integrante 4); contrato @Estado/@Mensaje OUTPUT, 200/400/500.
 CREATE OR ALTER PROCEDURE Production.spu_product
     @ProductID INT,
     @Name NVARCHAR(50),

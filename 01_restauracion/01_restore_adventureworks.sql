@@ -1,3 +1,5 @@
+﻿/* Autoría según historial Git: Kevin.
+   Integración de formato y requisitos: equipo. */
 /*
 Proyecto integrador ABD — 01_restore_adventureworks.sql
 Archivo: 01_restore_adventureworks.sql

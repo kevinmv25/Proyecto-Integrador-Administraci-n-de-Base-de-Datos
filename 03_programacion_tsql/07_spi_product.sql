@@ -1,4 +1,4 @@
-/*
+﻿/*
 Proyecto integrador ABD
 Archivo: 03_porgramacion_tsql/07_spi_product.sql
 Equipo: No me acuerdo cual somos jajaj Integrante 4
@@ -18,6 +18,7 @@ Prueba de inserción correcta con estado 200 y
 producto duplicado con estado 400.
 */
 
+-- Autor conservado: Ángel (Integrante 4); contrato @Estado/@Mensaje OUTPUT, 200/400/500.
 CREATE OR ALTER PROCEDURE Production.spi_product
     @Name NVARCHAR(50),
     @ProductNumber NVARCHAR(25),

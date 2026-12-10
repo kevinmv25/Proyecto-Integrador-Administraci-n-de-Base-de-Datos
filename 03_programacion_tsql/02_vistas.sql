@@ -1,3 +1,5 @@
+﻿/* Autoría según historial Git: Roa y Ángel; Edgar integró vw_ClientesTerritorios.
+   Integración de formato y requisitos: equipo. */
 USE AdventureWorks2014;
 GO
 

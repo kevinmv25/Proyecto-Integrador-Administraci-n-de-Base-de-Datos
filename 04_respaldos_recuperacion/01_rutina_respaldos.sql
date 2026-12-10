@@ -1,4 +1,9 @@
-﻿-- Paso 1. Crear la copia de prueba con el respaldo inicial.
+﻿/* Autoría según historial Git: Edgar Reyes.
+   Integración de formato y requisitos: equipo. */
+/* Autor: Edgar Reyes. Script de demostración en bases separadas; requiere permisos de restauración/backup y rutas válidas. Pendiente ejecución en laboratorio. */
+/* Autor: Edgar Reyes. Script de demostración en bases separadas; requiere permisos de restauración/backup y rutas válidas. Pendiente ejecución en laboratorio. */
+/* Autor: Edgar Reyes. Script de demostración en bases separadas; requiere permisos de restauración/backup y rutas válidas. Pendiente ejecución en laboratorio. */
+-- Paso 1. Crear la copia de prueba con el respaldo inicial.
 USE master;
 
 IF DB_ID(N'AdventureWorks2014_PruebaRespaldo') IS NOT NULL

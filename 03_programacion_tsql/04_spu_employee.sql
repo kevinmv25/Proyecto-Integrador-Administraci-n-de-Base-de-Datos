@@ -1,4 +1,4 @@
-/*
+﻿/*
 Proyecto integrador ABD
 Archivo: 03_porgramacion_tsql/04_spu_employee.sql
 Equipo: Roa
@@ -12,6 +12,10 @@ Parametros y resultado esperado: @BusinessEntityID + campos a cambiar;
   esperado: solo cambia el registro indicado. Rechaza un Employee inexistente.
 Evidencia de ejecucion: ver notebook 01 (valores antes/despues, dentro de
   BEGIN TRAN ... ROLLBACK).
+
+Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
+
+Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
 */
 USE AdventureWorks2014;
 GO
@@ -24,15 +28,18 @@ CREATE OR ALTER PROCEDURE HumanResources.spu_employee
     @FirstName        nvarchar(50) = NULL,
     @LastName         nvarchar(50) = NULL,
     @JobTitle         nvarchar(50) = NULL,
-    @MaritalStatus    nchar(1)     = NULL
+    @MaritalStatus    nchar(1)     = NULL,
+    @Estado int OUTPUT,
+    @Mensaje nvarchar(4000) OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
+    SET @Estado=400; SET @Mensaje=N'Validación no superada.';
     DECLARE @own bit = IIF(@@TRANCOUNT = 0, 1, 0);
     BEGIN TRY
         IF NOT EXISTS (SELECT 1 FROM HumanResources.Employee
                        WHERE BusinessEntityID = @BusinessEntityID)
-            THROW 50003, 'El empleado no existe.', 1;
+            BEGIN SET @Estado=400; SET @Mensaje=N'El empleado no existe.'; RETURN; END;
 
         IF @own = 1 BEGIN TRAN;
         UPDATE HumanResources.Employee
@@ -47,10 +54,11 @@ BEGIN
                ModifiedDate = GETDATE()
          WHERE BusinessEntityID = @BusinessEntityID;
         IF @own = 1 COMMIT;
+        SET @Estado=200; SET @Mensaje=N'Empleado actualizado correctamente.';
     END TRY
     BEGIN CATCH
         IF @own = 1 AND @@TRANCOUNT > 0 ROLLBACK;
-        THROW;
+        SET @Estado=500; SET @Mensaje=LEFT(ERROR_MESSAGE(),4000);
     END CATCH
 END;
 GO

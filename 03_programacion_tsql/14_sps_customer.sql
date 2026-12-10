@@ -1,33 +1,30 @@
-﻿EXEC AdventureWorks2014.sys.sp_executesql N'
-CREATE OR ALTER PROCEDURE dbo.sps_customer
-    @CustomerID INT = NULL,
-    @status INT = NULL OUTPUT,
-    @message NVARCHAR(250) = NULL OUTPUT
+﻿/*
+Consulta de clientes — Edgar Reyes, integrada con la decisión de crédito.
+Sales.sps_customer devuelve CreditLimit y su evaluación; uno o todos por ID.
+*/
+USE AdventureWorks2014;
+GO
+CREATE OR ALTER PROCEDURE Sales.sps_customer
+    @CustomerID int = NULL,
+    @Estado int OUTPUT,
+    @Mensaje nvarchar(4000) OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
-
     BEGIN TRY
-        SELECT CustomerID, PersonID, StoreID, TerritoryID, AccountNumber, ModifiedDate, CreditLimit
-        FROM Sales.Customer
-        WHERE @CustomerID IS NULL OR CustomerID = @CustomerID
-        ORDER BY CustomerID;
-
-        IF @@ROWCOUNT = 0 AND @CustomerID IS NOT NULL
-        BEGIN
-            SET @status = 400;
-            SET @message = N''El cliente indicado no existe.'';
-            RETURN;
-        END;
-
-        SET @status = 200;
-        SET @message = N''Consulta realizada correctamente.'';
+        IF @CustomerID IS NOT NULL AND NOT EXISTS (SELECT 1 FROM Sales.Customer WHERE CustomerID = @CustomerID)
+        BEGIN SET @Estado=400; SET @Mensaje=N'El cliente indicado no existe.'; RETURN; END;
+        SELECT c.CustomerID AS Id, c.PersonID, c.StoreID, c.TerritoryID,
+               p.FirstName, p.MiddleName, c.AccountNumber, c.CreditLimit,
+               dbo.fn_EvaluarCredito(c.CreditLimit) AS EstatusCredito
+        FROM Sales.Customer AS c
+        LEFT JOIN Person.Person AS p ON p.BusinessEntityID=c.PersonID
+        WHERE c.CustomerID=ISNULL(@CustomerID,c.CustomerID)
+        ORDER BY c.CustomerID;
+        SET @Estado=200; SET @Mensaje=N'Consulta realizada correctamente.';
     END TRY
     BEGIN CATCH
-        SET @status = 500;
-        SET @message = LEFT(ERROR_MESSAGE(), 250);
-    END CATCH;
-END;';
-
-SELECT OBJECT_ID(N'AdventureWorks2014.dbo.sps_customer', N'P') AS IdProcedimiento;
-
+        SET @Estado=500; SET @Mensaje=LEFT(ERROR_MESSAGE(),4000);
+    END CATCH
+END;
+GO
