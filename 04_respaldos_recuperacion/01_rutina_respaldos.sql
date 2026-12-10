@@ -1,94 +1,97 @@
-﻿/* Autoría según historial Git: Edgar Reyes.
-   Integración de formato y requisitos: equipo. */
-/* Autor: Edgar Reyes. Script de demostración en bases separadas; requiere permisos de restauración/backup y rutas válidas. Pendiente ejecución en laboratorio. */
-/* Autor: Edgar Reyes. Script de demostración en bases separadas; requiere permisos de restauración/backup y rutas válidas. Pendiente ejecución en laboratorio. */
-/* Autor: Edgar Reyes. Script de demostración en bases separadas; requiere permisos de restauración/backup y rutas válidas. Pendiente ejecución en laboratorio. */
--- Paso 1. Crear la copia de prueba con el respaldo inicial.
-USE master;
+/*
+Proyecto integrador ABD — Respaldos
+Archivo: 01_rutina_respaldos.sql
+Autor: Edgar Reyes
 
-IF DB_ID(N'AdventureWorks2014_PruebaRespaldo') IS NOT NULL
+Precondiciones: AdventureWorks2014 restaurada; aw_respaldos es login de la instancia y pertenece a db_backupoperator dentro de AdventureWorks2014; SQL Server Agent habilitado. El volumen persistente está montado en /var/opt/mssql/backups.
+
+Parámetros y resultados esperados: modo FULL y trabajo semanal de SQL Server Agent cada viernes que genera respaldos completo, diferencial y de log fechados.
+
+Evidencia de ejecución: historial del trabajo y archivos generados en el volumen. La recuperación STOPAT se demuestra por separado en 03_simulacro_restauracion.ipynb.
+*/
+
+-- FASE 1: ejecutar como sa o sysadmin para configurar la base y crear el trabajo
+USE master;
+GO
+
+ALTER DATABASE [AdventureWorks2014] SET MULTI_USER;
+ALTER DATABASE [AdventureWorks2014] SET RECOVERY FULL;
+GO
+
+IF SUSER_ID(N'aw_respaldos') IS NULL
 BEGIN
-    THROW 50001, N'La copia de prueba ya existe.', 1;
+    ;THROW 51001, N'No existe el login aw_respaldos. Ejecuta primero el script de seguridad.', 1;
+END;
+GO
+
+USE [AdventureWorks2014];
+GO
+
+IF USER_ID(N'aw_respaldos') IS NULL
+BEGIN
+    ;THROW 51002, N'aw_respaldos no tiene usuario en AdventureWorks2014.', 1;
 END;
 
-RESTORE DATABASE AdventureWorks2014_PruebaRespaldo
-FROM DISK = N'/var/opt/mssql/backup/AdventureWorks2014.bak'
-WITH
-    MOVE N'AdventureWorks2014_Data' TO N'/var/opt/mssql/AdventureWorks2014_PruebaRespaldo.mdf',
-    MOVE N'AdventureWorks2014_Log' TO N'/var/opt/mssql/AdventureWorks2014_PruebaRespaldo.ldf',
-    RECOVERY,
-    STATS = 10;
-
--- Paso 2. Respaldar, recuperar al punto elegido y comparar las dos copias.
-USE master;
-
-IF DB_ID(N'AdventureWorks2014_StopAt') IS NOT NULL
+IF ISNULL(IS_ROLEMEMBER(N'db_backupoperator', N'aw_respaldos'), 0) <> 1
 BEGIN
-    THROW 50002, N'La base de destino ya existe.', 1;
+    ;THROW 51003, N'aw_respaldos debe pertenecer a db_backupoperator en AdventureWorks2014.', 1;
+END;
+GO
+
+USE msdb;
+GO
+
+IF EXISTS (SELECT 1 FROM dbo.sysjobs WHERE name = N'AdventureWorks2014_Backup_Semanal')
+BEGIN
+    ;THROW 51004, N'El trabajo AdventureWorks2014_Backup_Semanal ya existe.', 1;
 END;
 
-DECLARE @PruebaID UNIQUEIDENTIFIER = NEWID();
-DECLARE @Prefijo NVARCHAR(260) =
-    N'/var/opt/mssql/backup/AW2014_' + CONVERT(NVARCHAR(36), @PruebaID);
-DECLARE @RutaFull NVARCHAR(260) = @Prefijo + N'_Full.bak';
-DECLARE @RutaLog NVARCHAR(260) = @Prefijo + N'_Log.trn';
-DECLARE @HoraStopAt DATETIME;
+EXEC dbo.sp_add_job
+    @job_name = N'AdventureWorks2014_Backup_Semanal',
+    @enabled = 1,
+    @description = N'Respaldos semanales cada viernes FULL, diferencial y de log en el volumen persistente.',
+    @owner_login_name = N'aw_respaldos';
 
-BEGIN TRY
-    ALTER DATABASE AdventureWorks2014_PruebaRespaldo SET RECOVERY FULL;
+EXEC dbo.sp_add_jobstep
+    @job_name = N'AdventureWorks2014_Backup_Semanal',
+    @step_name = N'Respaldar AdventureWorks2014',
+    @subsystem = N'TSQL',
+    @database_name = N'AdventureWorks2014',
+    @command = N'
+DECLARE @Fecha char(8) = STUFF(STUFF(CONVERT(char(6), GETDATE(), 12), 3, 0, N''-''), 6, 0, N''-'');
+DECLARE @RutaFull nvarchar(4000) = N''/var/opt/mssql/backups/AdventureWorks2014_FULL_'' + @Fecha + N''.bak'';
+DECLARE @RutaDiferencial nvarchar(4000) = N''/var/opt/mssql/backups/AdventureWorks2014_DIF_'' + @Fecha + N''.bak'';
+DECLARE @RutaLog nvarchar(4000) = N''/var/opt/mssql/backups/AdventureWorks2014_LOG_'' + @Fecha + N''.trn'';
 
-    IF OBJECT_ID(N'AdventureWorks2014_PruebaRespaldo.dbo.PruebaStopAt', N'U') IS NULL
-    BEGIN
-        CREATE TABLE AdventureWorks2014_PruebaRespaldo.dbo.PruebaStopAt (
-            PruebaID UNIQUEIDENTIFIER NOT NULL,
-            Etapa INT NOT NULL,
-            PRIMARY KEY (PruebaID, Etapa)
-        );
-    END;
+BACKUP DATABASE [AdventureWorks2014]
+TO DISK = @RutaFull
+WITH INIT, NAME = N''AdventureWorks2014 - FULL'', STATS = 10;
 
-    BACKUP DATABASE AdventureWorks2014_PruebaRespaldo
-    TO DISK = @RutaFull
-    WITH CHECKSUM, STATS = 10;
+BACKUP DATABASE [AdventureWorks2014]
+TO DISK = @RutaDiferencial
+WITH DIFFERENTIAL, INIT, NAME = N''AdventureWorks2014 - Diferencial'', STATS = 10;
 
-    INSERT INTO AdventureWorks2014_PruebaRespaldo.dbo.PruebaStopAt (PruebaID, Etapa)
-    VALUES (@PruebaID, 1);
+BACKUP LOG [AdventureWorks2014]
+TO DISK = @RutaLog
+WITH INIT, NAME = N''AdventureWorks2014 - Log'', STATS = 10;
+',
+    @on_success_action = 1,
+    @on_fail_action = 2,
+    @retry_attempts = 2,
+    @retry_interval = 5;
 
-    WAITFOR DELAY '00:00:02';
-    SET @HoraStopAt = GETDATE();
-    WAITFOR DELAY '00:00:02';
+EXEC dbo.sp_add_schedule
+    @schedule_name = N'AdventureWorks2014_Backup_Viernes_2300',
+    @enabled = 1,
+    @freq_type = 8,
+    @freq_interval = 32,
+    @freq_recurrence_factor = 1,
+    @active_start_time = 230000;
 
-    INSERT INTO AdventureWorks2014_PruebaRespaldo.dbo.PruebaStopAt (PruebaID, Etapa)
-    VALUES (@PruebaID, 2);
+EXEC dbo.sp_attach_schedule
+    @job_name = N'AdventureWorks2014_Backup_Semanal',
+    @schedule_name = N'AdventureWorks2014_Backup_Viernes_2300';
 
-    BACKUP LOG AdventureWorks2014_PruebaRespaldo
-    TO DISK = @RutaLog
-    WITH CHECKSUM;
-
-    RESTORE DATABASE AdventureWorks2014_StopAt
-    FROM DISK = @RutaFull
-    WITH
-        MOVE N'AdventureWorks2014_Data' TO N'/var/opt/mssql/AdventureWorks2014_StopAt.mdf',
-        MOVE N'AdventureWorks2014_Log' TO N'/var/opt/mssql/AdventureWorks2014_StopAt.ldf',
-        NORECOVERY,
-        CHECKSUM;
-
-    RESTORE LOG AdventureWorks2014_StopAt
-    FROM DISK = @RutaLog
-    WITH STOPAT = @HoraStopAt, RECOVERY, CHECKSUM;
-
-    SELECT @HoraStopAt AS HoraDeRecuperacion;
-
-    EXEC sys.sp_executesql N'
-        SELECT N''Copia de prueba'' AS Base, Etapa
-        FROM AdventureWorks2014_PruebaRespaldo.dbo.PruebaStopAt
-        WHERE PruebaID = @ID
-        UNION ALL
-        SELECT N''Copia recuperada'' AS Base, Etapa
-        FROM AdventureWorks2014_StopAt.dbo.PruebaStopAt
-        WHERE PruebaID = @ID
-        ORDER BY Base, Etapa;',
-        N'@ID UNIQUEIDENTIFIER', @ID = @PruebaID;
-END TRY
-BEGIN CATCH
-    THROW;
-END CATCH;
+EXEC dbo.sp_add_jobserver
+    @job_name = N'AdventureWorks2014_Backup_Semanal';
+GO

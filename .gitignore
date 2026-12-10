@@ -1,0 +1,20 @@
+# Secretos locales
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+
+# Respaldos, datos SQL y entregas voluminosas
+*.bak
+*.trn
+*.mdf
+*.ndf
+*.ldf
+*.zip
+
+# Archivos de trabajo
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+Thumbs.db
