@@ -1,22 +1,13 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/03_spi_employee.sql
+/*
+Proyecto integrador ABD — Employee
+Archivo: 03_spi_employee.sql
 Equipo: Roa
 
-Objeto: HumanResources.spi_employee (insertar Employee)
-Relaciones: Person.BusinessEntity -> Person.Person -> HumanResources.Employee
-            -> HumanResources.EmployeeDepartmentHistory (departamento inicial).
+Insertar empleado mediante HumanResources.spi_employee y crear sus filas relacionadas.
 
-Precondiciones: AdventureWorks2014 restaurada; el departamento (@DepartmentID) existe.
-Parametros y resultado esperado: datos de alta del empleado; devuelve @NuevoID.
-  Esperado: Employee creado y consultable con HumanResources.sps_employee.
-  Rechaza (THROW) NationalIDNumber/LoginID repetidos y departamento inexistente.
-Evidencia de ejecucion: ver notebook 01 (caso valido y caso limite); pruebas dentro de
-  BEGIN TRAN ... ROLLBACK (un Employee no se puede borrar: trigger dEmployee).
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
+Precondiciones: AdventureWorks2014 restaurada; departamento y turno existentes.
+Parámetros y resultados esperados: Datos de empleado; devuelve @NuevoID, @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: alta válida, duplicado y departamento inexistente.
 */
 USE AdventureWorks2014;
 GO

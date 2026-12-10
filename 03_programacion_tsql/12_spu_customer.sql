@@ -1,5 +1,13 @@
-﻿/* Autor: Edgar Reyes. Actualización parcial de cliente; NULL conserva el dato.
-CreditLimit es el único nuevo dato de negocio solicitado por la decisión del equipo.
+/*
+Proyecto integrador ABD — Customer
+Archivo: 12_spu_customer.sql
+Equipo: Edgar Reyes
+
+Actualizar cliente mediante Sales.spu_customer, incluido CreditLimit.
+
+Precondiciones: Migración V001 aplicada; cliente y referencias válidas.
+Parámetros y resultados esperados: CustomerID, datos modificables y CreditLimit; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: actualización válida, límite e ID inexistente.
 */
 USE AdventureWorks2014;
 GO

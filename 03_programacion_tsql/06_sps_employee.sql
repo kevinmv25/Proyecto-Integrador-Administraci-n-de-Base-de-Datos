@@ -1,24 +1,13 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/06_sps_employee.sql
+/*
+Proyecto integrador ABD — Employee
+Archivo: 06_sps_employee.sql
 Equipo: Roa
 
-Objeto: HumanResources.sps_employee (consultar Employee)
-Filtros (todos opcionales, se combinan con AND):
-  @BusinessEntityID  coincidencia exacta
-  @LastName          coincide al inicio del apellido (LIKE 'texto%')
-  @DepartmentID      departamento actual (EndDate IS NULL)
-  Sin filtros: devuelve todos los empleados.
-  (Filtros propuestos por Roa; confirmar con el equipo si piden otros.)
+Consultar empleados con edad calculada mediante HumanResources.sps_employee.
 
-Precondiciones: AdventureWorks2014 restaurada.
-Parametros y resultado esperado: filtro definido; esperado: filas coincidentes.
-  Sin coincidencia devuelve 0 filas (no es error).
-Evidencia de ejecucion: ver notebook 01 (caso con coincidencia y caso sin coincidencia).
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
+Precondiciones: dbo.fn_CalcularEdad creada.
+Parámetros y resultados esperados: Filtros opcionales por ID, apellido y departamento; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 02: consulta individual, general y sin coincidencias.
 */
 USE AdventureWorks2014;
 GO

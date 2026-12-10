@@ -1,13 +1,26 @@
-﻿/*
+/*
 Proyecto integrador ABD — Funciones escalares
-Autores conservados: Roa (fn_CalcularEdad); Ángel (fn_CalcularPrecioConIVA);
-Edgar (función de crédito, migración CreditLimit).
-Contrato integrado: fn_EvaluarCredito recibe CreditLimit; >= 7500 => Aprobado;
-menor o NULL => No aprobado.
+Archivo: 01_funciones_escalares.sql
+Equipo: Roa, Ángel y Edgar Reyes
+
+Incluye fn_CalcularEdad, fn_CalcularPrecioConIVA (16%) y fn_EvaluarCredito (umbral 7500).
+
+Precondiciones: AdventureWorks2014 restaurada. Aplicar antes de vistas y procedimientos que las invocan.
+Parámetros y resultados esperados: Fechas, precios y CreditLimit; devuelve edad, precio con IVA y estado de crédito.
+Evidencia de ejecución: Notebook 02: fechas límite, precio y límites NULL, 7499.99, 7500 y 7500.01.
 */
 USE AdventureWorks2014;
 GO
 
+/*
+Proyecto integrador ABD — Función fn_CalcularEdad
+Archivo: 01_funciones_escalares.sql
+Equipo: Roa
+
+Precondiciones: fecha de nacimiento válida.
+Parámetros y resultados esperados: @FechaNacimiento; edad cumplida en años.
+Evidencia de ejecución: Notebook 02, casos límite de fecha.
+*/
 CREATE OR ALTER FUNCTION dbo.fn_CalcularEdad (@FechaNacimiento date)
 RETURNS int
 AS
@@ -19,6 +32,9 @@ BEGIN
 END;
 GO
 
+GO
+
+/* Proyecto integrador ABD — fn_CalcularPrecioConIVA | Archivo: 01_funciones_escalares.sql | Equipo: Ángel */
 CREATE OR ALTER FUNCTION dbo.fn_CalcularPrecioConIVA (@PrecioSinIVA money)
 RETURNS decimal(19,4)
 AS
@@ -28,6 +44,7 @@ BEGIN
 END;
 GO
 
+/* Proyecto integrador ABD — fn_EvaluarCredito | Archivo: 01_funciones_escalares.sql | Equipo: Edgar Reyes */
 CREATE OR ALTER FUNCTION dbo.fn_EvaluarCredito (@CreditLimit decimal(19,2))
 RETURNS varchar(11)
 AS

@@ -1,5 +1,14 @@
-﻿/* Autoría según historial Git: Roa y Ángel; Edgar integró vw_ClientesTerritorios.
-   Integración de formato y requisitos: equipo. */
+/*
+Proyecto integrador ABD — Vistas
+Archivo: 02_vistas.sql
+Equipo: Mario, Roa y Ángel
+
+Define vw_EmpleadosDepartamento, vw_DirectorioPersonasFinanzas y vw_ClientesTerritorios.
+
+Precondiciones: AdventureWorks2014 restaurada; dbo.fn_CalcularEdad creada antes de este archivo.
+Parámetros y resultados esperados: Vistas sin parámetros con información de empleados, personas/finanzas y clientes/territorios.
+Evidencia de ejecución: Notebook 02: consultar cada vista y comparar los registros esperados.
+*/
 USE AdventureWorks2014;
 GO
 
@@ -23,7 +32,8 @@ SELECT
     d.GroupName AS AreaCorporativa,
     s.Name AS Turno,
     edh.StartDate AS FechaAsignacionActual,
-    e.HireDate AS FechaContratacion
+    e.HireDate AS FechaContratacion,
+    dbo.fn_CalcularEdad(e.BirthDate) AS Edad
 FROM HumanResources.Employee AS e
 INNER JOIN Person.Person AS p 
     ON e.BusinessEntityID = p.BusinessEntityID
@@ -38,30 +48,14 @@ WHERE edh.EndDate IS NULL          -- Garantiza cardinalidad 1:1 (solo asignaci�
 GO
 
 /*
-/*
-Contribución: Ángel - Integrante 4
+Proyecto integrador ABD — vw_DirectorioPersonasFinanzas
+Archivo: 02_vistas.sql
+Equipo: Mario y Ángel
 
-Objetivo: Consultar la información de las personas,
-sus medios de contacto y tarjetas de crédito.
-
-Precondiciones: Tablas de los esquemas Person
-y Sales disponibles y relaciones identificadas.
-
-Parámetros y resultados esperados:
-No recibe parámetros.
-Muestra el nombre, correo, teléfono, tipo de teléfono,
-tipo de tarjeta, tarjeta enmascarada y año de expiración.
-
-Se utiliza OUTER APPLY para obtener un registro
-por persona y evitar múltiples combinaciones.
-
-Evidencia de ejecución:
-Consulta general de la vista, personas con tarjeta
-y comparación del total de registros con el total
-de personas distintas.
+Precondiciones: AdventureWorks2014 restaurada.
+Parámetros y resultados esperados: directorio con correo, teléfono y tarjeta asociada.
+Evidencia de ejecución: Notebook 02.
 */
-*/
-
 CREATE OR ALTER VIEW dbo.vw_DirectorioPersonasFinanzas
 AS
 SELECT
@@ -133,6 +127,8 @@ IF OBJECT_ID('dbo.vw_ClientesTerritorios', 'V') IS NOT NULL
     DROP VIEW dbo.vw_ClientesTerritorios;
 GO
 
+-- Autor: Mario-Alcala (ec94809).
+-- Autor: Mario-Alcala (ec94809).
 CREATE VIEW dbo.vw_ClientesTerritorios
 AS
 SELECT 

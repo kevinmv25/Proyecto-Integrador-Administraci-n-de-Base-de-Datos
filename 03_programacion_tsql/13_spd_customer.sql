@@ -1,20 +1,13 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/13_spd_customer.sql
+/*
+Proyecto integrador ABD — Customer
+Archivo: 13_spd_customer.sql
 Equipo: Roa
 
-Objeto: Sales.spd_customer (eliminar Customer)
-Dependencias revisadas: Sales.SalesOrderHeader referencia Sales.Customer. Si el cliente
-  tiene pedidos se rechaza con un error controlado (THROW 50005); no se borran pedidos.
+Eliminar cliente mediante Sales.spd_customer.
 
-Precondiciones: Customer de prueba identificado (creado dentro de la prueba).
-Parametros y resultado esperado: @CustomerID; esperado: eliminacion si no tiene
-  dependencias, rechazo controlado si tiene pedidos o no existe.
-Evidencia de ejecucion: ver notebook 02 (caso valido y caso con dependencia).
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
+Precondiciones: Cliente existente sin pedidos relacionados.
+Parámetros y resultados esperados: CustomerID; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: baja válida, cliente con pedidos e ID inexistente.
 */
 USE AdventureWorks2014;
 GO

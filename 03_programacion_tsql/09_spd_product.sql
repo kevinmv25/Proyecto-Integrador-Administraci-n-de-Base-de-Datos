@@ -1,4 +1,13 @@
-﻿/* Autoría del módulo Product: Ángel; archivo de baja integrado conforme al esquema de plantilla.
+/*
+Proyecto integrador ABD — Product
+Archivo: 09_spd_product.sql
+Equipo: Ángel
+
+Eliminar producto mediante Production.spd_product.
+
+Precondiciones: Producto sin referencias en inventario, historial o pedidos.
+Parámetros y resultados esperados: ProductID; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: baja válida, dependencias e ID inexistente.
 */
 USE AdventureWorks2014;
 GO

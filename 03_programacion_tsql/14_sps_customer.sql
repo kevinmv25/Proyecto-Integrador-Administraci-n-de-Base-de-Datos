@@ -1,6 +1,13 @@
-﻿/*
-Consulta de clientes — Edgar Reyes, integrada con la decisión de crédito.
-Sales.sps_customer devuelve CreditLimit y su evaluación; uno o todos por ID.
+/*
+Proyecto integrador ABD — Customer
+Archivo: 14_sps_customer.sql
+Equipo: Edgar Reyes
+
+Consultar clientes y devolver CreditLimit y EstatusCredito mediante Sales.sps_customer.
+
+Precondiciones: Migración V001 y dbo.fn_EvaluarCredito creadas.
+Parámetros y resultados esperados: CustomerID opcional; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 02: consulta individual, general, ID inexistente y valores límite de crédito.
 */
 USE AdventureWorks2014;
 GO

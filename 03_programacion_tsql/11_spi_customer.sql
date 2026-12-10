@@ -1,5 +1,13 @@
-﻿/* Autor: Edgar Reyes. Alta de clientes, con contrato de estado 200/400/500.
-El límite de crédito permanece en Sales.Customer y se administra por spu_customer.
+/*
+Proyecto integrador ABD — Customer
+Archivo: 11_spi_customer.sql
+Equipo: Edgar Reyes
+
+Insertar cliente mediante Sales.spi_customer.
+
+Precondiciones: Debe existir exactamente una persona o tienda indicada.
+Parámetros y resultados esperados: PersonID o StoreID; devuelve CustomerID, @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: caso válido y datos inválidos.
 */
 USE AdventureWorks2014;
 GO

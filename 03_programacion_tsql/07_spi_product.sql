@@ -1,24 +1,14 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/07_spi_product.sql
-Equipo: No me acuerdo cual somos jajaj Integrante 4
+/*
+Proyecto integrador ABD — Product
+Archivo: 07_spi_product.sql
+Equipo: Ángel
 
-Objetivo: Insertar un producto en Production.Product.
+Insertar producto mediante Production.spi_product.
 
-Precondiciones: AdventureWorks2014 disponible   
-
-Parámetros y resultados esperados:
-Nombre, número de producto, costo, precio,
-inventario, días de fabricación, fecha de venta,
-color, subcategoría y modelo.
-Se devuelve el ID, estado y mensaje de la operación.
-
-Evidencia de ejecución:
-Prueba de inserción correcta con estado 200 y
-producto duplicado con estado 400.
+Precondiciones: AdventureWorks2014 restaurada; subcategoría y modelo existentes si se indican.
+Parámetros y resultados esperados: Datos del producto; devuelve ProductID, @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: inserción correcta y duplicado.
 */
-
--- Autor conservado: Ángel (Integrante 4); contrato @Estado/@Mensaje OUTPUT, 200/400/500.
 CREATE OR ALTER PROCEDURE Production.spi_product
     @Name NVARCHAR(50),
     @ProductNumber NVARCHAR(25),

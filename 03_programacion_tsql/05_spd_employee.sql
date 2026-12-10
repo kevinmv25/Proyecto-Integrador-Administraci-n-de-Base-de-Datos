@@ -1,5 +1,13 @@
-﻿/* Autoría: Roa (Employee) y Kevin (integración de archivo requerido por plantilla).
-La baja se valida contra dependencias y triggers del modelo antes de confirmar.
+/*
+Proyecto integrador ABD — Employee
+Archivo: 05_spd_employee.sql
+Equipo: Kevin
+
+Eliminar empleado mediante HumanResources.spd_employee.
+
+Precondiciones: Empleado existente sin dependencias que impidan la baja.
+Parámetros y resultados esperados: @BusinessEntityID; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: baja válida e ID inexistente.
 */
 USE AdventureWorks2014;
 GO

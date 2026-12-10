@@ -1,26 +1,14 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/10_sps_product.sql
-Equipo: - Integrante 4
+/*
+Proyecto integrador ABD — Product
+Archivo: 10_sps_product.sql
+Equipo: Ángel
 
-Objetivo: Consultar uno o todos los productos
-incluyendo su precio con IVA.
+Consultar productos mediante Production.sps_product con precio incluyendo IVA.
 
-Precondiciones: Tabla Production.Product disponible
-y función dbo.fn_CalcularPrecioConIVA creada.
-
-Parámetros y resultados esperados:
-ProductID como parámetro opcional.
-Si es NULL, se consultan todos los productos.
-Si se proporciona un ID, se consulta ese producto.
-
-Evidencia de ejecución:
-Consulta general, consulta individual y consulta
-de un producto inexistente.
-Estados esperados: 200 y 400.
+Precondiciones: dbo.fn_CalcularPrecioConIVA creada.
+Parámetros y resultados esperados: ProductID opcional; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 02: uno, todos e ID inexistente.
 */
-
--- Autor conservado: Ángel (Integrante 4); contrato @Estado/@Mensaje OUTPUT, 200/400/500.
 CREATE OR ALTER PROCEDURE Production.sps_product
     @ProductID INT = NULL,
     @Estado INT OUTPUT,

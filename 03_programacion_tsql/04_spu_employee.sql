@@ -1,21 +1,13 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/04_spu_employee.sql
+/*
+Proyecto integrador ABD — Employee
+Archivo: 04_spu_employee.sql
 Equipo: Roa
 
-Objeto: HumanResources.spu_employee (actualizar Employee)
-Campos editables: FirstName, LastName (Person.Person); JobTitle, MaritalStatus
-  (HumanResources.Employee). Los parametros en NULL no cambian el valor actual.
+Actualizar empleado mediante HumanResources.spu_employee; NULL conserva el valor actual.
 
-Precondiciones: Employee de prueba identificado (por ejemplo, el creado con spi_employee).
-Parametros y resultado esperado: @BusinessEntityID + campos a cambiar;
-  esperado: solo cambia el registro indicado. Rechaza un Employee inexistente.
-Evidencia de ejecucion: ver notebook 01 (valores antes/despues, dentro de
-  BEGIN TRAN ... ROLLBACK).
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
-
-Autor conservado: Roa (original implementation). Contrato integrado: Estado 200/400/500 y Mensaje OUTPUT.
+Precondiciones: Empleado existente.
+Parámetros y resultados esperados: @BusinessEntityID y campos editables; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: actualización válida e ID inexistente.
 */
 USE AdventureWorks2014;
 GO

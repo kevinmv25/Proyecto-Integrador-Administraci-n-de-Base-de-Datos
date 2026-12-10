@@ -1,27 +1,14 @@
-﻿/*
-Proyecto integrador ABD
-Archivo: 03_porgramacion_tsql/08_spu_product.sql
-Equipo: - Integrante 4
+/*
+Proyecto integrador ABD — Product
+Archivo: 08_spu_product.sql
+Equipo: Ángel
 
-Objetivo: Actualizar un producto existente
-en Production.Product.
+Actualizar producto mediante Production.spu_product.
 
-Precondiciones: AdventureWorks2014 disponible
-y producto de prueba identificado.
-
-Parámetros y resultados esperados:
-ID del producto y datos que se actualizarán.
-Se espera modificar únicamente el producto
-solicitado y devolver el estado y mensaje.
-
-Evidencia de ejecución:
-Consulta antes y después de la actualización.
-Prueba correcta con estado 200 y producto
-inexistente con estado 400.
-
+Precondiciones: Producto existente y referencias opcionales válidas.
+Parámetros y resultados esperados: ProductID y datos actualizables; devuelve @Estado y @Mensaje.
+Evidencia de ejecución: Notebook 01: actualización correcta e ID inexistente.
 */
-
--- Autor conservado: Ángel (Integrante 4); contrato @Estado/@Mensaje OUTPUT, 200/400/500.
 CREATE OR ALTER PROCEDURE Production.spu_product
     @ProductID INT,
     @Name NVARCHAR(50),
