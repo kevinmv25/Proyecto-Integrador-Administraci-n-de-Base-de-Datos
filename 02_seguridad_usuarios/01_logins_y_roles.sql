@@ -5,7 +5,7 @@ Equipo: Ángel
 
 Crea logins, usuarios, roles y permisos por esquema para AdventureWorks2014.
 
-Precondiciones: instancia SQL Server accesible y cinco contraseñas locales configuradas en los marcadores.
+Precondiciones: conectarse como sa o sysadmin; instancia SQL Server accesible y cinco contraseñas robustas configuradas localmente.
 Parámetros y resultados esperados: configura logins de administración, RH, producción, ventas y respaldos; asigna permisos definidos en este archivo.
 Evidencia de ejecución: Notebook 04, comprobar acceso permitido y denegado con cada usuario.
 */

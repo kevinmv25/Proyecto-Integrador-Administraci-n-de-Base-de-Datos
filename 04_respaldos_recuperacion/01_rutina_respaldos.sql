@@ -10,7 +10,7 @@ Parámetros y resultados esperados: modo FULL y trabajo semanal de SQL Server Ag
 Evidencia de ejecución: historial del trabajo y archivos generados en el volumen. La recuperación STOPAT se demuestra por separado en 03_simulacro_restauracion.ipynb.
 */
 
--- FASE 1: ejecutar como sa o sysadmin para configurar la base y crear el trabajo
+-- FASE 1: conectarse como sa (o login sysadmin) para configurar la base y crear el trabajo
 USE master;
 GO
 

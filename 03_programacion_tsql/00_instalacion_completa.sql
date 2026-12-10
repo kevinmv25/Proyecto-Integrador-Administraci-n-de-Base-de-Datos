@@ -1,5 +1,10 @@
 
-
+/*
+Instalación integrada de programación y seguridad.
+Ejecutar conectado como sa (o con un login sysadmin) para crear los logins y configurar la base.
+Configurar las contraseñas localmente; no guardarlas en Git.
+Este archivo no restaura AdventureWorks ni ejecuta los notebooks.
+*/
 USE AdventureWorks2014;
 GO
 

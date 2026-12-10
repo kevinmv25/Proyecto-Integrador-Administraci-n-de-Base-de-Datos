@@ -1,3 +1,3 @@
 ﻿# Respaldo base AdventureWorks2014
 
-Pendiente: incluir `AdventureWorks2014.bak` en esta carpeta o documentar un enlace directo autorizado. El script de restauración actual asume la ruta Linux de Docker `/var/opt/mssql/backup/AdventureWorks2014.bak` y logical names `AdventureWorks2014_Data` / `AdventureWorks2014_Log`; verifíquelos con `RESTORE FILELISTONLY` antes de ejecutar. No se aportó el `.bak` entre los archivos accesibles.
+Descarga el respaldo base desde el [enlace proporcionado por el profesor](https://drive.google.com/file/d/1lwila-guUwA1A6WOgP9HbKcHP0winRps/view?usp=sharing). Colócalo en una ruta visible para SQL Server. El script de restauración usa la ruta Linux de Docker `/var/opt/mssql/backup/AdventureWorks2014.bak` y los nombres lógicos `AdventureWorks2014_Data` y `AdventureWorks2014_Log`; compruébalos con `RESTORE FILELISTONLY` y ajusta las rutas `MOVE` antes de ejecutar.
