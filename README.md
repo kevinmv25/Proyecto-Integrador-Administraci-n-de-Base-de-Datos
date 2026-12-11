@@ -2,7 +2,7 @@
 
 Proyecto integrador de **Administración de Bases de Datos**. El equipo configura y administra AdventureWorks2014 en SQL Server 2022, implementa seguridad por esquemas, objetos T-SQL, pruebas y una rutina de respaldo y recuperación.
 
-**Respaldo de AdventureWorks2014 en Google Drive:** [abrir carpeta compartida](https://drive.google.com/drive/folders/1w2SfywDDNp8_EeLBfRyfek7TbKBXWVcw?usp=sharing).
+**Respaldo de AdventureWorks2014 en Google Drive:** [respaldo de AdventureWorks2014](https://drive.google.com/file/d/1ZZaBP2_8OC0gcEv9DtTif6difAt6dZYW/view?usp=drive_link).
 
 ## Equipo y roles operativos
 
