@@ -3,7 +3,7 @@ Proyecto integrador ABD — Respaldos
 Archivo: 01_rutina_respaldos.sql
 Autor: Edgar Reyes
 
-Precondiciones: AdventureWorks2014 restaurada; aw_respaldos pertenece a db_backupoperator y tiene acceso de escritura a /var/opt/mssql/backups.
+Precondiciones: AdventureWorks2014 restaurada; aw_respaldos pertenece a db_backupoperator y el proceso de SQL Server puede escribir en /var/opt/mssql/backups.
 
 Parámetros y resultados esperados: recuperación FULL; cada viernes se ejecutan respaldos FULL, diferencial y de log con la fecha en el nombre.
 
