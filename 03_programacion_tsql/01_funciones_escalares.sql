@@ -2,6 +2,7 @@
 Proyecto integrador ABD — Funciones escalares
 Archivo: 01_funciones_escalares.sql
 Equipo: Roa, Ángel y Edgar Reyes
+Integración del archivo compartido: Mario Javier Bonavides Alcalá.
 
 Incluye fn_CalcularEdad, fn_CalcularPrecioConIVA (16%) y fn_EvaluarCredito (umbral 7500).
 
@@ -15,7 +16,7 @@ GO
 /*
 Proyecto integrador ABD — Función fn_CalcularEdad
 Archivo: 01_funciones_escalares.sql
-Equipo: Roa
+Autor: Carlos Alessandro Roa Vázquez
 
 Precondiciones: fecha de nacimiento válida.
 Parámetros y resultados esperados: @FechaNacimiento; edad cumplida en años.
@@ -34,7 +35,7 @@ GO
 
 GO
 
-/* Proyecto integrador ABD — fn_CalcularPrecioConIVA | Archivo: 01_funciones_escalares.sql | Equipo: Ángel */
+/* Proyecto integrador ABD — fn_CalcularPrecioConIVA | Archivo: 01_funciones_escalares.sql | Autor: Ángel de Jesús Nieto Hernández */
 CREATE OR ALTER FUNCTION dbo.fn_CalcularPrecioConIVA (@PrecioSinIVA money)
 RETURNS decimal(19,4)
 AS
@@ -44,7 +45,7 @@ BEGIN
 END;
 GO
 
-/* Proyecto integrador ABD — fn_EvaluarCredito | Archivo: 01_funciones_escalares.sql | Equipo: Edgar Reyes */
+/* Proyecto integrador ABD — fn_EvaluarCredito | Archivo: 01_funciones_escalares.sql | Autor: Edgar Reyes Landa */
 CREATE OR ALTER FUNCTION dbo.fn_EvaluarCredito (@CreditLimit decimal(19,2))
 RETURNS varchar(11)
 AS

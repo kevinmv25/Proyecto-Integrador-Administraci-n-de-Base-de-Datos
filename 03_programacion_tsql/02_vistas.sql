@@ -1,9 +1,10 @@
 /*
 Proyecto integrador ABD — Vistas
 Archivo: 02_vistas.sql
-Equipo: Mario, Roa y Ángel
+Equipo: Carlos Alessandro Roa Vázquez, Ángel de Jesús Nieto Hernández, Edgar Reyes Landa y Mario Javier Bonavides Alcalá
 
 Define vw_EmpleadosDepartamento, vw_DirectorioPersonasFinanzas y vw_ClientesTerritorios.
+Autoría por vista: Carlos Alessandro Roa Vázquez (vw_EmpleadosDepartamento), Ángel de Jesús Nieto Hernández (vw_DirectorioPersonasFinanzas) y Edgar Reyes Landa (vw_ClientesTerritorios). Mario Javier Bonavides Alcalá integró el archivo compartido.
 
 Precondiciones: AdventureWorks2014 restaurada; dbo.fn_CalcularEdad creada antes de este archivo.
 Parámetros y resultados esperados: Vistas sin parámetros con información de empleados, personas/finanzas y clientes/territorios.
@@ -14,6 +15,7 @@ GO
 
 /*
 vista: dbo.vw_EmpleadosDepartamento
+Autor: Carlos Alessandro Roa Vázquez.
 Muestra empleados activos y su departamento/turno actual (sin historial cerrado).
 */
 
@@ -50,7 +52,7 @@ GO
 /*
 Proyecto integrador ABD — vw_DirectorioPersonasFinanzas
 Archivo: 02_vistas.sql
-Equipo: Mario y Ángel
+Autor: Ángel de Jesús Nieto Hernández
 
 Precondiciones: AdventureWorks2014 restaurada.
 Parámetros y resultados esperados: directorio con correo, teléfono y tarjeta asociada.
@@ -127,8 +129,7 @@ IF OBJECT_ID('dbo.vw_ClientesTerritorios', 'V') IS NOT NULL
     DROP VIEW dbo.vw_ClientesTerritorios;
 GO
 
--- Autor: Mario-Alcala (ec94809).
--- Autor: Mario-Alcala (ec94809).
+-- Autor: Edgar Reyes Landa.
 CREATE VIEW dbo.vw_ClientesTerritorios
 AS
 SELECT 

@@ -1,7 +1,7 @@
 /*
 Proyecto integrador ABD — Product
 Archivo: 09_spd_product.sql
-Equipo: Ángel
+Equipo: Mario Javier Bonavides Alcalá (SPD asignado y versión inicial); Kevin Miguel García Montane (ajustes de la versión actual)
 
 Eliminar producto mediante Production.spd_product.
 
