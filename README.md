@@ -2,6 +2,8 @@
 
 Proyecto integrador de **Administración de Bases de Datos**. El equipo configura y administra AdventureWorks2014 en SQL Server 2022, implementa seguridad por esquemas, objetos T-SQL, pruebas y una rutina de respaldo y recuperación.
 
+**Respaldo de AdventureWorks2014 en Google Drive:** [abrir carpeta compartida](https://drive.google.com/drive/folders/1w2SfywDDNp8_EeLBfRyfek7TbKBXWVcw?usp=sharing).
+
 ## Equipo y roles operativos
 
 Las matrículas se transcriben con prefijo `S`, como indicaste. Los roles describen las responsabilidades para el proyecto y la exposición; la columna de aportes resume la autoría observada en el historial de Git.
@@ -53,7 +55,7 @@ Conéctate como `sa` para crear los logins y configurar la base. También puede 
 
 ## Respaldo para restaurar
 
-Carpeta compartida en Google Drive: [respaldo de AdventureWorks2014](https://drive.google.com/drive/folders/1w2SfywDDNp8_EeLBfRyfek7TbKBXWVcw?usp=sharing). El archivo que aparece actualmente en la carpeta es `Bak.rar` (25.1 MB). La plantilla del profesor solicita que el README enlace directamente a un `.ZIP` que contenga el `.bak` FULL final; por eso, para la entrega cambia ese archivo por un `.ZIP` con el `.bak` adentro y usa el enlace directo al archivo ZIP.
+El archivo que aparece actualmente en la carpeta es `Bak.rar` (25.1 MB). La plantilla del profesor solicita que el README enlace directamente a un `.ZIP` que contenga el `.bak` FULL final; por eso, para la entrega cambia ese archivo por un `.ZIP` con el `.bak` adentro y usa el enlace directo al archivo ZIP.
 
 El respaldo completo `.bak` es el que se usa para la primera restauración. El diferencial y el log se usan después del respaldo completo para una secuencia de recuperación.
 
