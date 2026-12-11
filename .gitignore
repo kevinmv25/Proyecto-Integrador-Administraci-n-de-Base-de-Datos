@@ -1,9 +1,5 @@
 # Secretos locales
 .env
-.env.*
-!.env.example
-*.secret
-*.secrets
 
 # Copia local del script con contraseñas reales
 02_seguridad_usuarios/01_logins_y_roles.local.sql
