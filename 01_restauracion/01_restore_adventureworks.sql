@@ -1,9 +1,8 @@
-﻿/* Autoría según historial Git: Kevin.
+/* Autoría según historial Git: Kevin.
    Integración de formato y requisitos: equipo. */
 /*
-Proyecto integrador ABD — 01_restore_adventureworks.sql
+Proyecto integrador ABD — Restauración
 Archivo: 01_restore_adventureworks.sql
-Equipo: ???
 
 Precondiciones:
 - Instancia SQL Server en Docker ya corriendo (MSQLSRVHP puerto 1433 o MSQLSRVLP puerto 1435).
@@ -17,7 +16,6 @@ Parámetros:
 - Archivos de datos: /var/opt/mssql/AdventureWorks2014.mdf y /var/opt/mssql/AdventureWorks2014_log.ldf
   (en /var/opt/mssql, SIN /data: en el contenedor HP la carpeta /var/opt/mssql/data da el error 5149)
 
-Evidencia de ejecución: PENDIENTE (guardar la salida de los SELECT y del DBCC CHECKDB).
 */
 
 

@@ -1,9 +1,8 @@
-﻿/* Autoría según historial Git: Kevin.
+/* Autoría según historial Git: Kevin.
    Integración de formato y requisitos: equipo. */
 /*
 Proyecto integrador ABD — 02_limpieza_objetos.sql
 Archivo: 02_limpieza_objetos.sql
-Equipo: PENDIENTE
 
 Qué hace: elimina ÚNICAMENTE los 10 stored procedures predeterminados (demo)
 que trae AdventureWorks2014 recién restaurada. NO toca los SPs del equipo.
@@ -19,7 +18,6 @@ Parámetros:
 - Base destino: AdventureWorks2014 (el script se niega a correr en otra base).
 - SPs a eliminar: los 10 de la tabla #Objetivos (7 en dbo, 3 en HumanResources).
 
-Evidencia de ejecución: PENDIENTE 
 */
 
 USE AdventureWorks2014;
