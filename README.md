@@ -28,7 +28,7 @@ Las matrículas se transcriben con prefijo `S`, como indicaste. Los roles descri
 ## Requisitos y decisiones implementadas
 
 - **Crédito:** la migración [`V001__agregar_credit_limit_a_customer.sql`](03_programacion_tsql/migraciones/V001__agregar_credit_limit_a_customer.sql) agrega `CreditLimit` a `Sales.Customer` mediante `ALTER TABLE`. `dbo.fn_EvaluarCredito` recibe ese valor como parámetro; devuelve `Aprobado` cuando es mayor o igual a 7500 y `No aprobado` cuando es menor o `NULL`. `Sales.sps_customer` devuelve también `CreditLimit`.
-- **Seguridad:** [`01_logins_y_roles.sql`](02_seguridad_usuarios/01_logins_y_roles.sql) define las cuentas y permisos por esquema de acuerdo con la matriz del proyecto. La cuenta de respaldos se asigna a `db_backupoperator` y no recibe permisos DML sobre tablas de negocio. Sustituye las contraseñas de ejemplo al instalar; no publiques contraseñas reales en Git ni en salidas de notebooks.
+- **Seguridad:** [`01_logins_y_roles.sql`](02_seguridad_usuarios/01_logins_y_roles.sql) define las cuentas, roles y permisos por esquema. La cuenta de respaldos se asigna a `db_backupoperator` y no recibe permisos DML sobre tablas de negocio. Los roles de área reciben `DENY VIEW DEFINITION` sobre los otros esquemas.
 - **Respaldo:** [`01_rutina_respaldos.sql`](04_respaldos_recuperacion/01_rutina_respaldos.sql) configura el modelo `FULL` y permite ejecutar manualmente cada viernes respaldos completos, diferenciales y de log con fecha en sus nombres. Se usa la ruta persistente `/var/opt/mssql/backups` del servidor o contenedor. La recuperación `STOPAT` se muestra aparte en el notebook 03.
 - **Pruebas:** los cuatro notebooks de [`05_notebooks/`](05_notebooks/) agrupan pruebas de transacciones, consultas, recuperación y permisos. 
 
@@ -40,10 +40,37 @@ Conéctate como `sa` para crear los logins y configurar la base. También puede 
 2. Descarga el respaldo base indicado en [`01_restauracion/README.md`](01_restauracion/README.md). Comprueba sus nombres lógicos con `RESTORE FILELISTONLY` y ajusta la ruta en `01_restore_adventureworks.sql` al almacenamiento visible desde SQL Server.
 3. Ejecuta [`01_restore_adventureworks.sql`](01_restauracion/01_restore_adventureworks.sql) para restaurar `AdventureWorks2014`; después inspecciona y ejecuta [`02_limpieza_objetos.sql`](01_restauracion/02_limpieza_objetos.sql) en la base restaurada.
 4. En `03_programacion_tsql/`, ejecuta en este orden: migración `migraciones/V001__agregar_credit_limit_a_customer.sql`; `01_funciones_escalares.sql`; `02_vistas.sql`; y los procedimientos `03` a `14` en orden numérico. La migración debe ejecutarse antes de los objetos de Customer que usan `CreditLimit`.
-5. Sustituye las cinco contraseñas de ejemplo y ejecuta [`01_logins_y_roles.sql`](02_seguridad_usuarios/01_logins_y_roles.sql) conectado como `sa` (o con un login `sysadmin`). Ejecuta este script una vez en la instalación inicial. No guardes contraseñas reales en este repositorio. `00_instalacion_completa.sql` es una alternativa integrada para programación y seguridad y también debe ejecutarse como `sa`; **no restaura** AdventureWorks ni ejecuta los notebooks. Ejecuta el archivo integrado o los scripts individuales, no ambos en la misma preparación.
+5. Haz una copia local del script de seguridad y cambia allí las cinco contraseñas:
+
+   ```powershell
+   Copy-Item .\02_seguridad_usuarios\01_logins_y_roles.sql .\02_seguridad_usuarios\01_logins_y_roles.local.sql
+   ```
+
+   Usa en la copia contraseñas de al menos 12 caracteres con mayúsculas, minúsculas y números; ejecútala una sola vez como `sa` o `sysadmin`. `01_logins_y_roles.local.sql` está excluido de Git. Aunque `.env` también está excluido, T-SQL no lo lee automáticamente.
 6. Ejecuta los notebooks en [`05_notebooks/`](05_notebooks/) con una conexión a una base de laboratorio. Valida los estados `200`, `400` y `500`, las consultas de uno/todos, los permisos permitidos y denegados y los resultados de las pruebas. No presentes salidas no ejecutadas como evidencia.
 7. Ejecuta la Fase 1 de [`01_rutina_respaldos.sql`](04_respaldos_recuperacion/01_rutina_respaldos.sql) como `sa` para dejar la base en modo `FULL` y `MULTI_USER`. Después conecta con `aw_respaldos` y ejecuta la Fase 2 para generar los archivos `.bak` y `.trn`. Repite los respaldos cada viernes. Ejecuta el simulacro de recuperación `STOPAT` en una base de laboratorio, siguiendo [`03_simulacro_restauracion.ipynb`](05_notebooks/03_simulacro_restauracion.ipynb).
-8. Prepara `06_entrega_final/reporte-final.pdf`. Publica el ZIP final con el respaldo configurado en Google Drive u OneDrive e incluye su enlace de descarga directa en este README. Comprueba que el enlace abra sin iniciar sesión.
+8. Prepara `06_entrega_final/reporte-final.pdf`. Coloca en la carpeta compartida de Google Drive el ZIP que contiene el respaldo FULL final y comparte el enlace incluido abajo. El profesor necesita el `.bak` dentro del ZIP, SQL Server y el script de restauración para abrir la base configurada.
+
+## Respaldo para restaurar
+
+Carpeta compartida en Google Drive: [respaldo de AdventureWorks2014](https://drive.google.com/drive/folders/1w2SfywDDNp8_EeLBfRyfek7TbKBXWVcw?usp=sharing). El archivo que aparece actualmente en la carpeta es `Bak.rar` (25.1 MB). La plantilla del profesor solicita que el README enlace directamente a un `.ZIP` que contenga el `.bak` FULL final; por eso, para la entrega cambia ese archivo por un `.ZIP` con el `.bak` adentro y usa el enlace directo al archivo ZIP.
+
+El respaldo completo `.bak` es el que se usa para la primera restauración. El diferencial y el log se usan después del respaldo completo para una secuencia de recuperación.
+
+Para restaurar ese respaldo en Docker:
+
+1. Descarga el archivo comprimido compartido y extrae el archivo FULL `.bak` en Windows.
+2. Copia el archivo al contenedor con el nombre que espera el script:
+
+   ```powershell
+   docker cp "C:\ruta\AdventureWorks2014_FULL_fecha.bak" MSQLSRVHP:/var/opt/mssql/backup/AdventureWorks2014.bak
+   ```
+
+   Sustituye `C:\ruta\AdventureWorks2014_FULL_fecha.bak` por la ubicación y el nombre reales del archivo extraído.
+
+3. Conéctate a `MSQLSRVHP` como `sa`, confirma que no exista una base llamada `AdventureWorks2014` y ejecuta [`01_restore_adventureworks.sql`](01_restauracion/01_restore_adventureworks.sql). El script restaura la base configurada que contiene ese `.bak`; no vuelvas a ejecutar después los scripts de instalación sobre esa misma base.
+
+Para generar otro juego de respaldos desde la base activa, ejecuta la Fase 1 de [`01_rutina_respaldos.sql`](04_respaldos_recuperacion/01_rutina_respaldos.sql) como `sa`; después conecta como `aw_respaldos` y ejecuta la Fase 2 completa. Los archivos se generan en `/var/opt/mssql/backups`. Coloca el respaldo FULL final dentro del ZIP que se comparta para la entrega.
 
 ## Organización de las pruebas
 

@@ -4,7 +4,7 @@ Archivo: 02_seguridad_usuarios/01_logins_y_roles.sql
 Autor: Ángel Nieto
 
 Crea los logins, usuarios, roles y permisos por esquema para AdventureWorks2014.
-Ejecutar una vez como sa o sysadmin. Sustituye las contraseñas de ejemplo antes de ejecutar.
+Copia este archivo como 01_logins_y_roles.local.sql, sustituye ahí las contraseñas y ejecuta la copia una vez como sa o sysadmin.
 */
 USE master;
 GO
@@ -41,4 +41,12 @@ GRANT EXECUTE ON SCHEMA::Production TO rol_produccion;
 GRANT SELECT, INSERT, UPDATE, DELETE ON SCHEMA::Sales TO rol_ventas;
 GRANT EXECUTE ON SCHEMA::Sales TO rol_ventas;
 GRANT SELECT ON OBJECT::dbo.vw_DirectorioPersonasFinanzas TO rol_ventas;
+GO
+
+DENY VIEW DEFINITION ON SCHEMA::Production TO rol_rh;
+DENY VIEW DEFINITION ON SCHEMA::Sales TO rol_rh;
+DENY VIEW DEFINITION ON SCHEMA::HumanResources TO rol_produccion;
+DENY VIEW DEFINITION ON SCHEMA::Sales TO rol_produccion;
+DENY VIEW DEFINITION ON SCHEMA::HumanResources TO rol_ventas;
+DENY VIEW DEFINITION ON SCHEMA::Production TO rol_ventas;
 GO

@@ -5,6 +5,9 @@
 *.secret
 *.secrets
 
+# Copia local del script con contraseñas reales
+02_seguridad_usuarios/01_logins_y_roles.local.sql
+
 # Respaldos, datos SQL y entregas voluminosas
 *.bak
 *.trn
